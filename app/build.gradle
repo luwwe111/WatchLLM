@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.watchllm'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.watchllm"
+        minSdk 23
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        ndk {
+            abiFilters "armeabi-v7a"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // 关键：强制把 .so 解压落盘到 /data/app/<包名>/lib/<abi>/
+    // 该目录带可执行标签，App 私有目录（filesDir）从 Android 10 起禁止执行文件
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    // 零第三方依赖，纯系统 API
+}

@@ -1,0 +1,21 @@
+这一份是唯一有效版本。以下旧做法全部作废，一步都别照做：
+
+  x 把二进制放 app/src/main/assets/llama/ 再复制到 filesDir
+      （Android 10 起 App 可写目录禁止 exec，chmod +x 也没用，报 error=13）
+  x targetSdk 28（那是配合 assets 方案的，现在用 nativeLibraryDir，targetSdk 33）
+  x 在手表上装 Termux / Wear Term / WearOS 工具箱 / RareBox
+  x 装第三方键盘、adb shell ime enable / ime set、硬写 enabled_input_methods
+      （国行 X3 自带搜狗输入法手表版，标准 EditText 会自动弹）
+  x 选 Android Studio 的 Wear OS 模板（Empty Wear App ...）
+      （国行 X3 是 ColorOS Watch / Android 11 底子，不是 Wear OS；用普通 Android APK）
+  x 用 llama-server + HTTP + WebView（问一句答一句，llama-cli -st 读 stdout 就够）
+  x -no-cnv（新版已移除；用 -st / --single-turn）
+
+唯一要做的事：
+  1) 工程 Sync 成功
+  2) 把 llama-cli 改名 libllama-cli.so，连同全部 *.so 放进 jniLibs/armeabi-v7a/
+  3) Build APK
+  4) adb install + push model.gguf
+  5) 拔线，表上点图标直接用
+
+详细步骤见 README.md

@@ -1,0 +1,45 @@
+# ===== Android / Gradle =====
+.gradle/
+build/
+*/build/
+app/build/
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+.externalNativeBuild/
+
+# ===== 构建产物（不入库）=====
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# ===== 运行期日志 =====
+*.log
+main.log
+
+# ===== 模型权重：体积大、有独立许可，绝不入库 =====
+*.gguf
+*.gguf.*
+*.safetensors
+*.bin
+models/
+
+# ===== 密钥 / 本地配置 =====
+*.jks
+*.keystore
+debug.keystore
+google-services.json
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+
+# ------------------------------------------------------------
+# 注意：app/src/main/jniLibs/armeabi-v7a/*.so 是预编译的
+# llama.cpp 产物，刻意保留在仓库中，不要加进忽略列表。
+# 若不想分发二进制，见 README 的「二进制分发」一节。
+# ------------------------------------------------------------
