@@ -140,3 +140,7 @@ adb shell am start -n com.example.watchllm/.MainActivity
 ## 免责声明
 
 在手表上跑 LLM 属于实验性玩法。设备发热、耗电、卡顿属正常现象；模型输出仅供参考，不构成任何医疗、法律或金融建议。
+## Third-party notices
+The prebuilt `*.so` under `app/src/main/jniLibs/` are compiled from
+[ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT License).
+See `third_party/llama.cpp-LICENSE`.
